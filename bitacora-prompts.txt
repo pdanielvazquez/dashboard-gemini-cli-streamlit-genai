@@ -1,0 +1,21 @@
+BITÁCORA DE ACTIVIDADES - PROYECTO STREAMLIT BANK CHURN
+
+1. TAREA: Incorporación de Agent Skills de Streamlit
+   PROMPT: "Incorpora los skills de streamlit desde el repositorio oficial https://github.com/streamlit/agent-skills con el objetivo de que asimiles los conocimientos especializados en patrones modernos de diseño de Streamlit"
+   ACCIÓN: El agente investigó el repositorio oficial, identificó los archivos SKILL.md y referencias locales en Streamlit 1.58.0, y creó un nuevo skill personalizado llamado 'streamlit-modern-design' instalado en el workspace para guiar el desarrollo futuro.
+
+2. TAREA: Aplicación de Tema Visual y Modernización de Iconos
+   PROMPT: "Genera un nuevo tema para el tablero basado en los siguientes colores: #FFFBF1 como color de fondo, como colores complementarios considera #E36A6A, #FFB2B2 y #FFF2D0. Además reemplaza el uso de emojis por la familia material icons"
+   ACCIÓN: Se creó el archivo '.streamlit/config.toml' con la paleta de colores solicitada. Se modificó 'app.py' para sustituir emojis por Material Symbols (:material/...) y se actualizaron los colores de los gráficos de Plotly para que coincidieran con la nueva estética.
+
+3. TAREA: Resolución de Error de Ejecución (Bug Fix)
+   PROMPT: "Existe un error al ejecutar el tablero TypeError: HeadingMixin.header() got an unexpected keyword argument 'icon'. Identifica la falla y corrigela"
+   ACCIÓN: Se diagnosticó que st.header() en la versión 1.58.0 no soporta el parámetro 'icon' directamente. Se corrigió el código moviendo el icono de Material Symbols directamente dentro del texto del encabezado, resolviendo la falla de ejecución.
+
+4. TAREA: Documentación y Corrección de Advertencias (Deprecation)
+   PROMPT: "A continuación documenta el tablero creando el archivo README.md utiliza un tono profesional en español latino explicando el proyecto de manera detallada y crea además un archivo de requerimientos requirements.txt"
+   ACCIÓN: Se redactó el archivo README.md profesional. Se creó requirements.txt. Adicionalmente, se corrigieron las advertencias de terminal reemplazando 'use_container_width=True' por 'width="stretch"' en todo el código.
+
+5. TAREA: Generación de Bitácora
+   PROMPT: "finalmente, crea una bitácora de las tareas efectuadas agregando el prompt utilizado y la acción realizada por el agente, todo lo vas a vaciar en un archivo de texto con el nombre bitacora-prompts.txt"
+   ACCIÓN: Se generó este archivo de texto recopilando cronológicamente el flujo de trabajo y las interacciones del agente.
