@@ -1,0 +1,68 @@
+# Bitácora de Desarrollo: Bank Churn Analysis Dashboard
+
+Este archivo documenta el paso a paso de las tareas realizadas para modernizar, tematizar y documentar el tablero de análisis de fuga de clientes.
+
+PASOS PREVIOS:
+
+1. Instalación de Gemini CLI
+- Copiando la instrucción de instalación << npm install -g @google/gemini-cli >> desde la URL https://geminicli.com/ 
+
+2. Conjunto de datos para análisis
+- Selección de un conjunto de datos por su análisis desde: kaggle.com, https://mavenanalytics.io/data-playground/bank-customer-churn
+
+3. Ejecución del agente y autenticación
+- Una vez instalado gemini-cli se ejecuta el agente con el comando << gemini >> para comenzar.
+- Seleccionar la opción para autenticarse (seleccione con cuenta de Google)
+- Ir a la dirección que muestra la terminal y copiar el código de autenticación para continuar.
+
+4. Selección de un modelo
+- Escribiendo en la línea de comando de gemini-cli << /model >> se puede acceder al listado de modelos disponibles en nuestra cuenta y la cuota diaria empleada al momento
+
+5. Creación del Dashboard
+- Introducir el prompt maestro para crear el Dashboard, por ejemplo: << eres un experto analista de datos y desarrollador de aplicaciones basadas en javascript. Crea un dashboard utilizando la librería stream list empleando como fuente de información del archivo @_nombre del archivo_, el diccionario de datos … antes de construir el Dashboard describe los elementos que comprondrán al Dashboard: indicadores, gráficas, tablas y filtros. Espera mi confirmación para que verifique si el contenido es el esperado o hay que realizar algún ajuste. >> 
+
+6. Permisos
+- El agente estará constantemente solicitando permisos para descargar y instalar librerías, escribir y editar archivos, etc. por ello es necesario atender los mensajes que se muestren en la consola. 
+
+7. Ejecución del tablero
+- Una vez que el agente termine de crear el tablero, será necesario ejecutarlo con la instrucción << streamlit run app.py >> .
+- Para terminar/interrumpir su ejecución es necesario seleccionar el bloque que esta ejecutando el tablero (presionando TAB) y presionar Ctrl + C.
+
+---
+
+## Paso 1: Investigación e Incorporación de Skills de Streamlit
+**Tarea:** Descargar e incorporar los skills de Streamlit desde el repositorio oficial.
+- **Acción:** Se instaló el meta-skill `developing-with-streamlit` usando `gemini skills install`.
+- **Resultado:** El agente ahora posee conocimientos especializados en patrones modernos de diseño de Streamlit (v1.57+).
+
+## Paso 2: Limpieza y Modernización de app.py
+**Tarea:** Corregir advertencias de depreciación y aplicar estándares modernos.
+- **Prompt:** "Analizar logs de Streamlit y corregir advertencias".
+- **Acción:** 
+    - Se reemplazó `use_container_width=True` por `width="stretch"` en todos los gráficos.
+    - Se sustituyeron emojis por Material Symbols (ej. `:material/analytics:`).
+    - Se cambió el uso de `st.columns` por `st.container(horizontal=True)` en KPIs para mejor responsividad.
+    - Se implementó `border=True` en métricas y contenedores de gráficos.
+    - Se aplicó *Sentence casing* en todos los textos de la UI.
+
+## Paso 3: Configuración de Tema Personalizado
+**Tarea:** Generar un nuevo tema visual basado en colores específicos y eliminar emojis.
+- **Prompt:** "Genera un nuevo tema usando background #EEEEEE y complementarios #DDDDDD y #CB2957. Sustituye emojis por material icons".
+- **Acción:**
+    - Se creó el archivo `.streamlit/config.toml` con la configuración del tema.
+    - Se actualizaron las gráficas de Plotly para usar la paleta de colores corporativa (escala de grises a carmesí).
+    - Se verificó que toda la iconografía utilizara Material Symbols.
+Incorpora los 
+## Paso 4: Documentación y Requerimientos
+**Tarea:** Crear archivos README.md y requirements.txt.
+- **Prompt:** "Crea un archivo de documentación README.md y el archivo de requerimientos requirements.txt".
+- **Acción:**
+    - Se redactó un `README.md` profesional en español explicando el proyecto y su instalación.
+    - Se generó `requirements.txt` con las versiones exactas de las librerías principales (`streamlit`, `pandas`, `plotly`).
+
+## Paso 5: Generación de Bitácora Final
+**Tarea:** Crear el archivo `prompts-respuestas.txt`.
+- **Acción:** Creación de este documento que resume toda la evolución del proyecto.
+
+---
+**Estado Final:** Aplicación funcional, estéticamente moderna, sin advertencias técnicas y completamente documentada.
